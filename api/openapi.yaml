@@ -633,9 +633,9 @@ components:
             - [1, 2]
         frequency:
           type: integer
-          description: "Frequency of task in days, 0 is for archived tasks"
+          description: "Frequency of task in days, 0 means task doesn't repeat"
           examples:
-            - "1"
+            - "7"
 
     Account:
       description: "Account schema"
