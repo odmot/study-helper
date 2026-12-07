@@ -1,6 +1,6 @@
 openapi: "3.2.0"
 info:
-  version: "0.0.1"
+  version: "0.0.2"
   title: "study helper"
   description: "API for the study helper"
 
@@ -636,15 +636,6 @@ components:
           description: "Frequency of task in days, 0 is for archived tasks"
           examples:
             - "1"
-
-    Frequency:
-      description: "Frequency schema"
-      type: array
-      items:
-        type: integer
-      uniqueItems: true
-      examples:
-        - [1, 2, 7, 14, 28]
 
     Account:
       description: "Account schema"
