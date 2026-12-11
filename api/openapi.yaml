@@ -1,6 +1,6 @@
 openapi: "3.2.0"
 info:
-  version: "0.0.2"
+  version: "0.0.3"
   title: "study helper"
   description: "API for the study helper"
 
@@ -68,7 +68,7 @@ paths:
 
   /categories:
     get:
-      operationId: "getCategory"
+      operationId: "getCategories"
       description: "Fetch all categories"
       tags:
         - Category
@@ -98,7 +98,7 @@ paths:
       security:
         - BearerAuth: []
     post:
-      operationId: "addCategory"
+      operationId: "addCategories"
       description: "Add categories"
       tags:
         - Category
