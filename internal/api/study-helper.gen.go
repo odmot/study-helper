@@ -78,8 +78,8 @@ type Task struct {
 	Tags *[]int `json:"tags,omitempty"`
 }
 
-// AddCategoryJSONBody defines body for AddCategory for application/json ContentType.
-type AddCategoryJSONBody = []Category
+// AddCategoriesJSONBody defines body for AddCategories for application/json ContentType.
+type AddCategoriesJSONBody = []Category
 
 // AddTagsJSONBody defines body for AddTags for application/json ContentType.
 type AddTagsJSONBody = []Tag
@@ -90,8 +90,8 @@ type LoginJSONRequestBody = Auth
 // SignupJSONRequestBody defines body for Signup for application/json ContentType.
 type SignupJSONRequestBody = Auth
 
-// AddCategoryJSONRequestBody defines body for AddCategory for application/json ContentType.
-type AddCategoryJSONRequestBody = AddCategoryJSONBody
+// AddCategoriesJSONRequestBody defines body for AddCategories for application/json ContentType.
+type AddCategoriesJSONRequestBody = AddCategoriesJSONBody
 
 // UpdateCategoryJSONRequestBody defines body for UpdateCategory for application/json ContentType.
 type UpdateCategoryJSONRequestBody = Category
@@ -118,10 +118,10 @@ type ServerInterface interface {
 	Signup(w http.ResponseWriter, r *http.Request)
 
 	// (GET /categories)
-	GetCategory(w http.ResponseWriter, r *http.Request)
+	GetCategories(w http.ResponseWriter, r *http.Request)
 
 	// (POST /categories)
-	AddCategory(w http.ResponseWriter, r *http.Request)
+	AddCategories(w http.ResponseWriter, r *http.Request)
 
 	// (DELETE /categories/{id})
 	DeleteCategory(w http.ResponseWriter, r *http.Request, id int)
@@ -197,11 +197,11 @@ func (siw *ServerInterfaceWrapper) Signup(w http.ResponseWriter, r *http.Request
 	handler.ServeHTTP(w, r)
 }
 
-// GetCategory operation middleware
-func (siw *ServerInterfaceWrapper) GetCategory(w http.ResponseWriter, r *http.Request) {
+// GetCategories operation middleware
+func (siw *ServerInterfaceWrapper) GetCategories(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetCategory(w, r)
+		siw.Handler.GetCategories(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -211,11 +211,11 @@ func (siw *ServerInterfaceWrapper) GetCategory(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
-// AddCategory operation middleware
-func (siw *ServerInterfaceWrapper) AddCategory(w http.ResponseWriter, r *http.Request) {
+// AddCategories operation middleware
+func (siw *ServerInterfaceWrapper) AddCategories(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.AddCategory(w, r)
+		siw.Handler.AddCategories(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -635,8 +635,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/auth/login", wrapper.Login)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/auth/signup", wrapper.Signup)
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/categories", wrapper.GetCategory)
-	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/categories", wrapper.AddCategory)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/categories", wrapper.GetCategories)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/categories", wrapper.AddCategories)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/categories/{id}", wrapper.DeleteCategory)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/categories/{id}", wrapper.GetCategory)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/categories/{id}", wrapper.UpdateCategory)
@@ -725,16 +725,16 @@ func (response Signup401JSONResponse) VisitSignupResponse(w http.ResponseWriter)
 	return err
 }
 
-type GetCategoryRequestObject struct {
+type GetCategoriesRequestObject struct {
 }
 
-type GetCategoryResponseObject interface {
-	VisitGetCategoryResponse(w http.ResponseWriter) error
+type GetCategoriesResponseObject interface {
+	VisitGetCategoriesResponse(w http.ResponseWriter) error
 }
 
-type GetCategory200JSONResponse []Category
+type GetCategories200JSONResponse []Category
 
-func (response GetCategory200JSONResponse) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategories200JSONResponse) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
@@ -746,44 +746,44 @@ func (response GetCategory200JSONResponse) VisitGetCategoryResponse(w http.Respo
 	return err
 }
 
-type GetCategory400Response struct {
+type GetCategories400Response struct {
 }
 
-func (response GetCategory400Response) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategories400Response) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(400)
 	return nil
 }
 
-type GetCategory401Response struct {
+type GetCategories401Response struct {
 }
 
-func (response GetCategory401Response) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategories401Response) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(401)
 	return nil
 }
 
-type GetCategory403Response struct {
+type GetCategories403Response struct {
 }
 
-func (response GetCategory403Response) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategories403Response) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(403)
 	return nil
 }
 
-type GetCategory404Response struct {
+type GetCategories404Response struct {
 }
 
-func (response GetCategory404Response) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategories404Response) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(404)
 	return nil
 }
 
-type GetCategorydefaultJSONResponse struct {
+type GetCategoriesdefaultJSONResponse struct {
 	Body       Error
 	StatusCode int
 }
 
-func (response GetCategorydefaultJSONResponse) VisitGetCategoryResponse(w http.ResponseWriter) error {
+func (response GetCategoriesdefaultJSONResponse) VisitGetCategoriesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
@@ -795,17 +795,17 @@ func (response GetCategorydefaultJSONResponse) VisitGetCategoryResponse(w http.R
 	return err
 }
 
-type AddCategoryRequestObject struct {
-	Body *AddCategoryJSONRequestBody
+type AddCategoriesRequestObject struct {
+	Body *AddCategoriesJSONRequestBody
 }
 
-type AddCategoryResponseObject interface {
-	VisitAddCategoryResponse(w http.ResponseWriter) error
+type AddCategoriesResponseObject interface {
+	VisitAddCategoriesResponse(w http.ResponseWriter) error
 }
 
-type AddCategory200JSONResponse []Category
+type AddCategories200JSONResponse []Category
 
-func (response AddCategory200JSONResponse) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategories200JSONResponse) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
@@ -817,44 +817,44 @@ func (response AddCategory200JSONResponse) VisitAddCategoryResponse(w http.Respo
 	return err
 }
 
-type AddCategory400Response struct {
+type AddCategories400Response struct {
 }
 
-func (response AddCategory400Response) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategories400Response) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(400)
 	return nil
 }
 
-type AddCategory401Response struct {
+type AddCategories401Response struct {
 }
 
-func (response AddCategory401Response) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategories401Response) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(401)
 	return nil
 }
 
-type AddCategory403Response struct {
+type AddCategories403Response struct {
 }
 
-func (response AddCategory403Response) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategories403Response) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(403)
 	return nil
 }
 
-type AddCategory404Response struct {
+type AddCategories404Response struct {
 }
 
-func (response AddCategory404Response) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategories404Response) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 	w.WriteHeader(404)
 	return nil
 }
 
-type AddCategorydefaultJSONResponse struct {
+type AddCategoriesdefaultJSONResponse struct {
 	Body       Error
 	StatusCode int
 }
 
-func (response AddCategorydefaultJSONResponse) VisitAddCategoryResponse(w http.ResponseWriter) error {
+func (response AddCategoriesdefaultJSONResponse) VisitAddCategoriesResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
@@ -1695,10 +1695,10 @@ type StrictServerInterface interface {
 	Signup(ctx context.Context, request SignupRequestObject) (SignupResponseObject, error)
 
 	// (GET /categories)
-	GetCategory(ctx context.Context, request GetCategoryRequestObject) (GetCategoryResponseObject, error)
+	GetCategories(ctx context.Context, request GetCategoriesRequestObject) (GetCategoriesResponseObject, error)
 
 	// (POST /categories)
-	AddCategory(ctx context.Context, request AddCategoryRequestObject) (AddCategoryResponseObject, error)
+	AddCategories(ctx context.Context, request AddCategoriesRequestObject) (AddCategoriesResponseObject, error)
 
 	// (DELETE /categories/{id})
 	DeleteCategory(ctx context.Context, request DeleteCategoryRequestObject) (DeleteCategoryResponseObject, error)
@@ -1841,23 +1841,23 @@ func (sh *strictHandler) Signup(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// GetCategory operation middleware
-func (sh *strictHandler) GetCategory(w http.ResponseWriter, r *http.Request) {
-	var request GetCategoryRequestObject
+// GetCategories operation middleware
+func (sh *strictHandler) GetCategories(w http.ResponseWriter, r *http.Request) {
+	var request GetCategoriesRequestObject
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
-		return sh.ssi.GetCategory(ctx, request.(GetCategoryRequestObject))
+		return sh.ssi.GetCategories(ctx, request.(GetCategoriesRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "GetCategory")
+		handler = middleware(handler, "GetCategories")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(GetCategoryResponseObject); ok {
-		if err := validResponse.VisitGetCategoryResponse(w); err != nil {
+	} else if validResponse, ok := response.(GetCategoriesResponseObject); ok {
+		if err := validResponse.VisitGetCategoriesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1865,11 +1865,11 @@ func (sh *strictHandler) GetCategory(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// AddCategory operation middleware
-func (sh *strictHandler) AddCategory(w http.ResponseWriter, r *http.Request) {
-	var request AddCategoryRequestObject
+// AddCategories operation middleware
+func (sh *strictHandler) AddCategories(w http.ResponseWriter, r *http.Request) {
+	var request AddCategoriesRequestObject
 
-	var body AddCategoryJSONRequestBody
+	var body AddCategoriesJSONRequestBody
 	if err := runtime.BindJSONBody(r, &body); err != nil {
 		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
 		return
@@ -1877,18 +1877,18 @@ func (sh *strictHandler) AddCategory(w http.ResponseWriter, r *http.Request) {
 	request.Body = &body
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
-		return sh.ssi.AddCategory(ctx, request.(AddCategoryRequestObject))
+		return sh.ssi.AddCategories(ctx, request.(AddCategoriesRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
-		handler = middleware(handler, "AddCategory")
+		handler = middleware(handler, "AddCategories")
 	}
 
 	response, err := handler(r.Context(), w, r, request)
 
 	if err != nil {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
-	} else if validResponse, ok := response.(AddCategoryResponseObject); ok {
-		if err := validResponse.VisitAddCategoryResponse(w); err != nil {
+	} else if validResponse, ok := response.(AddCategoriesResponseObject); ok {
+		if err := validResponse.VisitAddCategoriesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
