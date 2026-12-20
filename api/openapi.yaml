@@ -590,6 +590,9 @@ components:
           type: string
           examples:
             - "CS 61A"
+      required:
+        - id
+        - name
 
     Tag:
       description: "Tag Schema"
@@ -603,6 +606,9 @@ components:
           type: string
           examples:
             - "Computer Science"
+      required:
+        - id
+        - name
 
     Task:
       description: "Task schema"
@@ -636,6 +642,11 @@ components:
           description: "Frequency of task in days, 0 means task doesn't repeat"
           examples:
             - "7"
+      required:
+        - id
+        - name
+        - category
+        - frequency
 
     Account:
       description: "Account schema"
@@ -653,6 +664,10 @@ components:
           writeOnly: true
           examples:
             - "hunter2"
+      required:
+        - username
+        - email
+        - password
 
     Auth:
       description: "Authentication schema"
@@ -677,6 +692,8 @@ components:
           readOnly: true
           examples:
             - "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6IkF6dXJlRGlhbW9uZCIsImlhdCI6MTUxNjIzOTAyMn0.96tkfxJnBWnf4Lt6T1cYshqjp4q_aIlwV1D3D0Dk1LU"
+      required:
+        - token
 
     Error:
       description: "Error schema"

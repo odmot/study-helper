@@ -37,7 +37,7 @@ type Category struct {
 	Id *int `json:"id,omitempty"`
 
 	// Name Examples: CS 61A
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
 
 // Error Error schema
@@ -52,13 +52,13 @@ type Tag struct {
 	Id *int `json:"id,omitempty"`
 
 	// Name Examples: Computer Science
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
 
 // Task Task schema
 type Task struct {
 	// Category Examples: 2
-	Category *int `json:"category,omitempty"`
+	Category int `json:"category"`
 
 	// Content Examples: blah blah
 	Content *string `json:"content,omitempty"`
@@ -66,13 +66,13 @@ type Task struct {
 	// Frequency Frequency of task in days, 0 means task doesn't repeat
 	//
 	// Examples: 7
-	Frequency *int `json:"frequency,omitempty"`
+	Frequency int `json:"frequency"`
 
 	// Id Examples: 3
 	Id *int `json:"id,omitempty"`
 
 	// Name Examples: Understand using procedures as arguments
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 
 	// Tags Examples: [1,2]
 	Tags *[]int `json:"tags,omitempty"`
